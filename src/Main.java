@@ -1,3 +1,4 @@
+
 import java.util.Scanner;
 
 public class Main {
@@ -116,7 +117,8 @@ public class Main {
                     int customerId = sc.nextInt();
                     sc.nextLine();
 
-                    Customer customer = customerDAO.searchCustomerById(customerId);
+                    Customer customer =
+                            customerDAO.searchCustomerById(customerId);
 
                     if (customer != null) {
 
@@ -164,132 +166,130 @@ public class Main {
     }
 
     // Account Management Menu
-    
-// Account Management Menu
-public static void accountMenu() {
+    public static void accountMenu() {
 
-    int choice;
+        int choice;
 
-    do {
-        System.out.println("\n===== ACCOUNT MANAGEMENT =====");
-        System.out.println("1. Create Account");
-        System.out.println("2. Display All Accounts");
-        System.out.println("3. Search Account");
-        System.out.println("4. Check Balance");
-        System.out.println("5. Create Joint Account");
-        System.out.println("6. Back");
-        System.out.print("Enter your choice: ");
+        do {
+            System.out.println("\n===== ACCOUNT MANAGEMENT =====");
+            System.out.println("1. Create Account");
+            System.out.println("2. Display All Accounts");
+            System.out.println("3. Search Account");
+            System.out.println("4. Check Balance");
+            System.out.println("5. Create Joint Account");
+            System.out.println("6. Back");
+            System.out.print("Enter your choice: ");
 
-        choice = sc.nextInt();
-        sc.nextLine();
+            choice = sc.nextInt();
+            sc.nextLine();
 
-        switch (choice) {
+            switch (choice) {
 
-            case 1:
-                System.out.print("Enter Customer ID: ");
-                int customerId = sc.nextInt();
-                sc.nextLine();
+                case 1:
+                    System.out.print("Enter Customer ID: ");
+                    int customerId = sc.nextInt();
+                    sc.nextLine();
 
-                System.out.print("Enter Account Number: ");
-                String accountNumber = sc.nextLine();
+                    System.out.print("Enter Account Number: ");
+                    String accountNumber = sc.nextLine();
 
-                System.out.print("Enter Account Type: ");
-                String accountType = sc.nextLine();
+                    System.out.print("Enter Account Type: ");
+                    String accountType = sc.nextLine();
 
-                System.out.print("Enter Initial Balance: ");
-                double balance = sc.nextDouble();
-                sc.nextLine();
+                    System.out.print("Enter Initial Balance: ");
+                    double balance = sc.nextDouble();
+                    sc.nextLine();
 
-                Account account = new Account(
-                        0, customerId, accountNumber,
-                        accountType, balance, "ACTIVE"
-                );
-
-                accountDAO.createAccount(account);
-                break;
-
-            case 2:
-                accountDAO.displayAllAccounts();
-                break;
-
-            case 3:
-                System.out.print("Enter Account Number: ");
-                String searchNumber = sc.nextLine();
-
-                Account searchedAccount =
-                        accountDAO.searchAccountByNumber(searchNumber);
-
-                
-                if (searchedAccount != null) {
-                    System.out.println("\nAccount Found!");
-
-                    System.out.println("Account ID: "
-                            + searchedAccount.getAccountId());
-                    System.out.println("Account Number: "
-                            + searchedAccount.getAccountNumber());
-                    System.out.println("Account Type: "
-                            + searchedAccount.getAccountType());
-                    System.out.println("Balance: "
-                            + searchedAccount.getBalance());
-                    System.out.println("Status: "
-                            + searchedAccount.getStatus());
-
-                    accountDAO.displayAccountHolders(
-                            searchedAccount.getAccountId()
+                    Account account = new Account(
+                            0, customerId, accountNumber,
+                            accountType, balance, "ACTIVE"
                     );
 
-                } else {
-                    System.out.println("Account not found!");
-                }
+                    accountDAO.createAccount(account);
+                    break;
 
-                break;
+                case 2:
+                    accountDAO.displayAllAccounts();
+                    break;
 
-            case 4:
-                System.out.print("Enter Account Number: ");
-                String balanceAccount = sc.nextLine();
+                case 3:
+                    System.out.print("Enter Account Number: ");
+                    String searchNumber = sc.nextLine();
 
-                accountDAO.checkBalance(balanceAccount);
-                break;
+                    Account searchedAccount =
+                            accountDAO.searchAccountByNumber(searchNumber);
 
-            case 5:
-                System.out.println("\n===== CREATE JOINT ACCOUNT =====");
+                    if (searchedAccount != null) {
 
-                System.out.print("Enter First Customer ID: ");
-                int customerId1 = sc.nextInt();
-                sc.nextLine();
+                        System.out.println("\nAccount Found!");
 
-                System.out.print("Enter Second Customer ID: ");
-                int customerId2 = sc.nextInt();
-                sc.nextLine();
+                        System.out.println("Account ID: "
+                                + searchedAccount.getAccountId());
+                        System.out.println("Account Number: "
+                                + searchedAccount.getAccountNumber());
+                        System.out.println("Account Type: "
+                                + searchedAccount.getAccountType());
+                        System.out.println("Balance: "
+                                + searchedAccount.getBalance());
+                        System.out.println("Status: "
+                                + searchedAccount.getStatus());
 
-                System.out.print("Enter Account Number: ");
-                String jointAccountNumber = sc.nextLine();
+                        accountDAO.displayAccountHolders(
+                                searchedAccount.getAccountId()
+                        );
 
-                System.out.print("Enter Account Type (SAVINGS/CURRENT): ");
-                String jointAccountType = sc.nextLine().toUpperCase();
+                    } else {
+                        System.out.println("Account not found!");
+                    }
 
-                System.out.print("Enter Initial Balance: ");
-                double jointBalance = sc.nextDouble();
-                sc.nextLine();
+                    break;
 
-                accountDAO.createJointAccount(
-                        customerId1,
-                        customerId2,
-                        jointAccountNumber,
-                        jointAccountType,
-                        jointBalance
-                );
-                break;
+                case 4:
+                    System.out.print("Enter Account Number: ");
+                    String balanceAccount = sc.nextLine();
 
-            case 6:
-                break;
+                    accountDAO.checkBalance(balanceAccount);
+                    break;
 
-            default:
-                System.out.println("Invalid choice!");
-        }
+                case 5:
+                    System.out.println("\n===== CREATE JOINT ACCOUNT =====");
 
-    } while (choice != 6);
-}
+                    System.out.print("Enter First Customer ID: ");
+                    int customerId1 = sc.nextInt();
+                    sc.nextLine();
+
+                    System.out.print("Enter Second Customer ID: ");
+                    int customerId2 = sc.nextInt();
+                    sc.nextLine();
+
+                    System.out.print("Enter Account Number: ");
+                    String jointAccountNumber = sc.nextLine();
+
+                    System.out.print("Enter Account Type (SAVINGS/CURRENT): ");
+                    String jointAccountType = sc.nextLine().toUpperCase();
+
+                    System.out.print("Enter Initial Balance: ");
+                    double jointBalance = sc.nextDouble();
+                    sc.nextLine();
+
+                    accountDAO.createJointAccount(
+                            customerId1,
+                            customerId2,
+                            jointAccountNumber,
+                            jointAccountType,
+                            jointBalance
+                    );
+                    break;
+
+                case 6:
+                    break;
+
+                default:
+                    System.out.println("Invalid choice!");
+            }
+
+        } while (choice != 6);
+    }
 
     // Banking Operations Menu
     public static void bankingMenu() {
@@ -301,7 +301,8 @@ public static void accountMenu() {
             System.out.println("1. Deposit Money");
             System.out.println("2. Withdraw Money");
             System.out.println("3. Transfer Money");
-            System.out.println("4. Back");
+            System.out.println("4. Concurrent Banking Operations");
+            System.out.println("5. Back");
             System.out.print("Enter your choice: ");
 
             choice = sc.nextInt();
@@ -350,6 +351,57 @@ public static void accountMenu() {
                     break;
 
                 case 4:
+                    BankingTaskManager taskManager =
+                            new BankingTaskManager(accountDAO);
+
+                    taskManager.executeConcurrentOperations(sc);
+                    break;
+
+                case 5:
+                    break;
+
+                default:
+                    System.out.println("Invalid choice!");
+            }
+
+        } while (choice != 5);
+    }
+
+    // Transaction History Menu
+    public static void transactionMenu() {
+
+        int choice;
+
+        do {
+            System.out.println("\n===== TRANSACTION HISTORY =====");
+            System.out.println("1. Display All Transactions");
+            System.out.println("2. Display Account Transactions");
+            System.out.println("3. Export Transaction History to CSV");
+            System.out.println("4. Back");
+            System.out.print("Enter your choice: ");
+
+            choice = sc.nextInt();
+            sc.nextLine();
+
+            switch (choice) {
+
+                case 1:
+                    transactionDAO.displayAllTransactions();
+                    break;
+
+                case 2:
+                    System.out.print("Enter Account ID: ");
+                    int accountId = sc.nextInt();
+                    sc.nextLine();
+
+                    transactionDAO.displayAccountTransactions(accountId);
+                    break;
+
+                case 3:
+                    transactionDAO.exportTransactionsToCSV();
+                    break;
+
+                case 4:
                     break;
 
                 default:
@@ -358,52 +410,6 @@ public static void accountMenu() {
 
         } while (choice != 4);
     }
-
-    // Transaction History Menu
-
-public static void transactionMenu() {
-
-    int choice;
-
-    do {
-        System.out.println("\n===== TRANSACTION HISTORY =====");
-        System.out.println("1. Display All Transactions");
-        System.out.println("2. Display Account Transactions");
-        System.out.println("3. Export Transaction History to CSV");
-        System.out.println("4. Back");
-        System.out.print("Enter your choice: ");
-
-        choice = sc.nextInt();
-        sc.nextLine();
-
-        switch (choice) {
-
-            case 1:
-                transactionDAO.displayAllTransactions();
-                break;
-
-            case 2:
-                System.out.print("Enter Account ID: ");
-                int accountId = sc.nextInt();
-                sc.nextLine();
-
-                transactionDAO.displayAccountTransactions(accountId);
-                break;
-
-            case 3:
-                transactionDAO.exportTransactionsToCSV();
-                break;
-
-            case 4:
-                break;
-
-            default:
-                System.out.println("Invalid choice!");
-        }
-
-    } while (choice != 4);
-}
-
 
     // Fraud Alerts Menu
     public static void fraudMenu() {
